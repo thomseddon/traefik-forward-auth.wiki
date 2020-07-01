@@ -13,24 +13,26 @@ If you are using Auth Host Mode, this will just be your `auth-host` (e.g. `https
 ## Google
 
 You can obtain your client credentials from the developer console: https://console.developers.google.com
-Create a new project then search for and select "Credentials" in the search bar. Fill out the "OAuth Consent Screen" tab. Click "Create Credentials" > "OAuth client ID". Select "Web Application", fill in the name of your app, skip "Authorized JavaScript origins" and fill "Authorized redirect URIs" as per the details in [General Settings](#general-settings) above.
+Create a new project then search for and select "Credentials" in the search bar. Fill out the "OAuth Consent Screen" tab. Click "Create Credentials" > "OAuth client ID". Select "Web Application", fill in the name of your app, skip "Authorized JavaScript origins" and fill "Authorized redirect URIs" as per the details in [Redirect URIs](#redirect-uris) above.
 
 Use the `google` provider and set `providers.google.client-id` and `providers.google.client-secret` config options.
 
 ## Microsoft
 
-You should obtain your client credentials by registering an app in the Azure Portal [App Registrations](https://go.microsoft.com/fwlink/?linkid=2083908), full details of this process can be found here: https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app
+You should obtain your client credentials by registering an app in the Azure Portal [App Registrations](https://go.microsoft.com/fwlink/?linkid=2083908), full details of this process can be found [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app)
 
-Once you have your credentials, use the `oidc` provider and set `providers.oidc.issuer-url` to `https://login.microsoftonline.com/{tenant}/v2.0`, where `{tenant}` can be one of ([source](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-protocols-oidc)):
+When registering the app, use the correct redirect URIs as per the details in [Redirect URIs](#redirect-uris) above.
 
-| `{tenant}`                                                              | Description                                                                                                                                                                                                                                                                                                                         |
-|---------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `common`                                                              | Users with both a personal Microsoft account and a work or school account from Azure AD can sign in to the application.                                                                                                                                                                                                                                                                                                                         |
-| `organizations`                                                       | Only users with work or school accounts from Azure AD can sign in to the application.                                                                                                                                                                                                                                                                                                                                                           |
-| `consumers`                                                           | Only users with a personal Microsoft account can sign in to the application.                                                                                                                                                                                                                                                                                                                                                                    |
-| `8eaef023-2b34-4da1-9baa-8bc8c9d6a490`   or   `contoso.onmicrosoft.com` | Only users from a specific Azure AD tenant (whether they are members in the directory with a work or school account, or they are guests in the directory with a personal Microsoft account) can sign in to the application. Either the friendly domain name of the Azure AD tenant or the tenant's GUID identifier can be used. You can also use the consumer tenant, `9188040d-6c67-4c5b-b112-36a304b66dad`, in place of the consumers tenant. |
+Once registered, head to "Manage" > "Certificates & secrets" and then create a new "Client secret" for this application. 
 
-You must also set the `providers.oidc.client-id` and `providers.oidc.client-secret` config options.
+Use the `oidc` prover and set:
+
+| Config Option | Value |
+|----------------------------------|-------|
+| `providers.oidc.issuer-url` | `https://login.microsoftonline.com/{tenant}/v2.0`, where `{tenant}` is your tenant id, shown as "Directory (tenant) ID" on your app homepage |
+| `providers.generic-oauth.client-id` | "Application (client) ID" on app homepage |
+| `providers.generic-oauth.client-secret` | Created above |
+
 
 ## Gitea
 
