@@ -30,8 +30,8 @@ Use the `oidc` prover and set:
 | Config Option | Value |
 |----------------------------------|-------|
 | `providers.oidc.issuer-url` | `https://login.microsoftonline.com/{tenant}/v2.0`, where `{tenant}` is your tenant id, shown as "Directory (tenant) ID" on your app homepage |
-| `providers.generic-oauth.client-id` | "Application (client) ID" on app homepage |
-| `providers.generic-oauth.client-secret` | Created above |
+| `providers.oidc.client-id` | "Application (client) ID" on app homepage |
+| `providers.oidc.client-secret` | Created above |
 
 
 ## Gitea
